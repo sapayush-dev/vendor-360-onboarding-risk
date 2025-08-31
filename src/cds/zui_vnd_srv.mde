@@ -1,0 +1,64 @@
+
+using ZC_VND_ONB_REQ;
+using ZC_VND_DOC;
+using ZC_VND_BANK;
+using ZC_VND_RISK;
+
+@Metadata.allowExtensions: true
+annotate view ZC_VND_ONB_REQ with
+{
+  @UI: {
+    headerInfo: { typeName: 'Onboarding', typeNamePlural: 'Onboardings', title: { value: 'VendorName' }, description: { value: 'Status' } },
+    selectionFields: [ Status, Country ],
+    lineItem: [
+      { value: VendorName, importance: #High },
+      { value: Country },
+      { value: CreatedBy },
+      { value: CreatedAt },
+      { value: RiskScore },
+      { value: Status }
+    ],
+    facets: [
+      { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'General' },
+      { id: 'Docs',    purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Documents' },
+      { id: 'Bank',    purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Bank Accounts' },
+      { id: 'Risk',    purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Risk' }
+    ]
+  }
+}
+
+@Metadata.allowExtensions: true
+annotate view ZC_VND_DOC with
+{
+  @UI: {
+    lineItem: [
+      { value: DocType },
+      { value: DocStatus },
+      { value: Notes }
+    ]
+  }
+}
+
+@Metadata.allowExtensions: true
+annotate view ZC_VND_BANK with
+{
+  @UI: {
+    lineItem: [
+      { value: IBAN },
+      { value: BankName },
+      { value: Verified }
+    ]
+  }
+}
+
+@Metadata.allowExtensions: true
+annotate view ZC_VND_RISK with
+{
+  @UI: {
+    lineItem: [
+      { value: AssessedAt },
+      { value: Score },
+      { value: Reason }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+
+managed implementation in class zbp_i_onb_req unique;
+strict;
+
+define behavior for ZI_VND_ONB_REQ alias Onboarding
+persistent table zt_vnd_onb_req
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  draft action Submit;
+  action Approve        result [1] $self;
+  action Reject         result [1] $self;
+  action RequestChanges result [1] $self;
+  action ReassessRisk   result [1] $self;
+
+  association _Docs   { create; }
+  association _Banks  { create; }
+  association _Risks  { create; }
+
+  determination derive_risk on modify;
+  validation check_completeness on save;
+}
+
+define behavior for ZI_VND_DOC alias Document
+persistent table zt_vnd_doc
+lock dependent by _Onboarding
+{
+  create;
+  update;
+  delete;
+
+  association _Onboarding;
+}
+
+define behavior for ZI_VND_BANK alias Bank
+persistent table zt_vnd_bank
+lock dependent by _Onboarding
+{
+  create;
+  update;
+  delete;
+
+  association _Onboarding;
+}
+
+define behavior for ZI_VND_RISK alias Risk
+persistent table zt_vnd_risk
+lock dependent by _Onboarding
+{
+  create;
+  update;
+  delete;
+
+  association _Onboarding;
+}

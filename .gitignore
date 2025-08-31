@@ -1,0 +1,17 @@
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp / swap
+*.tmp
+*.swp
+
+# Eclipse / ADT
+.settings/
+.project
+.classpath
+
+# Archives
+*.zip

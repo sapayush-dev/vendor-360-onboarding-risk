@@ -1,0 +1,8 @@
+
+@EndUserText.label: 'Vendor 360 UI Service'
+define service ZUI_VND_SRV {
+  expose ZC_VND_ONB_REQ as OnboardingRequests;
+  expose ZC_VND_DOC     as Documents;
+  expose ZC_VND_BANK    as BankAccounts;
+  expose ZC_VND_RISK    as RiskAssessments;
+}

@@ -1,0 +1,1 @@
+Create an OData V4 UI service binding for ZUI_VND_SRV and activate.
